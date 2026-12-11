@@ -30,33 +30,122 @@
 
 # ===========================================================================================
 
-# PART ONE - Welcome Voyager
-    # Set up a welcome to mars mission message
-    # Create function to ADD NEW HUMAN ACCOUNT
+# CREATE AND OPEN CSV FILE HERE
+
+# PART ONE - SET UP WOMEN OF MARS SYSTEM MENU
+# Create function to ADD NEW HUMAN ACCOUNT
+# see lab09 for examples
+# see Ch 10 notes for reference throughout
+
+
+# define WomenOfMarsBaseMenu
+# open(WomenOfMarsBaseMenu, write)
 
 # PART TWO - Passenger Details
+    # Set up a welcome to mars mission message
     # Ask voyager for their first and last name
     # Ask for age
     # Add information to CSV file
 
+# WELCOME MESSAGE
+print()
+print(50 * "//")
+print("Welcome Newcomer! Congratulations on your selection to the Women of Mars Base Assignment!")
+print(50 * "//")
+print()
+
+# print()
+# print(50 * "//")
+print("Accessing Systems Main Menu.")
+print(50 * "//")
+print()
+
+# CREATING SYSTEM MAIN MENU
+# LAB 07
+import csv
+
+filename = "WOMBmenu.csv"
+
+def write_NewcomerInfo(newcomers):
+    print(newcomers)
+    with open(filename, "a", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(newcomers)
+
+def read_NewcomerInfo(newcomers):
+    newcomers = []
+    with open(filename, newline="") as file:
+        reader = csv.reader(file)
+        for row in reader:
+            newcomers.append(row)
+    return newcomers
+
+def list_NewcomerInfo(newcomers):
+    print("First Name\tLast Name\t\tAge")
+    # initial code uses 'i' due to inputting integers
+    # will look up what to use later
+    # use 'l' (el) as a placeholder
+    for l in newcomers:
+        new = newcomers[l]
+        print(str(new[0]), + "\t\t" + str(new[1]), + "\t\t\t" + str(new[2]))
+
+# def get_NewcomerInfo:
+
+# SET UP W.O.M.B. ACCOUNT
+def new():
+    print("Newcomer. Go to top of code.")
+print("Setting up your W.O.M.B. account now.")
+print()
+yourFirstName = input('What is your first name?   ')
+yourLastName = input('What is your last name?   ')
+yourAge = input('What is your age?   ')
+print('Please check that the following information is correct.')
+yourProfileInfo = [yourFirstName, yourLastName, yourAge]
+for ProfileInfo in yourProfileInfo:
+    print(ProfileInfo)
+
+correct = input("Is the information correct?   y/n   ")
+while True:
+    if correct.lower() == "y":
+        continue
+    if correct.lower() == "n":
+        print("Restart program and enter the correct information.")
+        break
+
+
+
+
+
+
+
 # PART THREE - Assign ID
     # Generate a random ID number for voyager
+
+
     # Number should be between 1000 and 9999
+
 
 # PART FOUR - Assign Email Address
     # Generate email address based off voyager's first/last name + ID number
+
 
 # PART FIVE - Assign password
     # Randomly generated and secure
     # Min. 8 characters
     # Needs special character, number, and lower + upper case letters
 
+
+
 # PART SIX - Assign living pod number
     # Formatting example is as follows
         # Bldg A - 8 slots 1, 2, 3, 4, 5, 6, 7, 8
     # Assume Max. of 20-30 humans living on Mars mission
 
+
+
 # PART SEVEN -  Interesting Notes
     # Generate interesting notes about your human
+
+
     # Can also be used to track bonus function like ABDUCTED or SPECIAL MISSION
 
